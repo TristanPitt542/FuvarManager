@@ -1,13 +1,17 @@
-﻿# CMakeList.txt : CMake project for FuvarManager, include source and define
-# project specific logic here.
-#
+﻿cmake_minimum_required(VERSION 3.15)
 
-# Add source to this project's executable.
-add_executable (FuvarManager	"src/FuvarManager.cpp" "src/services/dispatcher.cpp" "src/models/Driver.cpp" "src/models/Vehicle.cpp" "src/models/FreightOrder.cpp"
-								"include/services/dispatcher.h" "include/FuvarManager.h" "include/models/Vehicle.h" "include/models/Driver.h" "include/models/FreightOrder.h")
+project(FuvarManager LANGUAGES CXX)
 
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET FuvarManager PROPERTY CXX_STANDARD 20)
-endif()
+add_executable(FuvarManager
+    src/main.cpp
+    src/services/dispatcher.cpp
+    src/models/Driver.cpp
+    src/models/Vehicle.cpp
+    src/models/FreightOrder.cpp
+)
 
-# TODO: Add tests and install targets if needed.
+target_include_directories(FuvarManager PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_compile_features(FuvarManager PRIVATE cxx_std_20)

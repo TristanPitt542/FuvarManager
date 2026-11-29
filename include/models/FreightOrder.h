@@ -36,7 +36,7 @@ private:
 
 public:
 	// Constructors
-	FreightOrder(int id,
+	FreightOrder(int ID,
 		const std::string& pickupLocation,
 		const std::string& deliveryLocation,
 		double weight,
@@ -46,8 +46,7 @@ public:
 		float ADR
 	);
 
-	// Destructor - maybe need it later
-	//~FreightOrder();
+	~FreightOrder();
 
 	// Getters
 	int getID() const { return orderID; };
@@ -60,12 +59,15 @@ public:
 	float getADR() const { return ADR; };
 
 	// Setters
-	void setStatus(FreightStatus newStatus) { status = newStatus; };
-	void setOrderType(OrderType newOrderType) { orderType = newOrderType; };
-	void setADR(float newADR) { ADR = newADR; };
 	void setPickupLocation(const std::string& newPickupLocation) { pickupLocation = newPickupLocation; };
 	void setDestinationLocation(const std::string& newDestinationLocation) { destinationLocation = newDestinationLocation; };
 	void setWeight(double newWeight) { weight = newWeight; };
 	void setDimensions(Dimensions newDimensions) { dimensions = newDimensions; };
+	void setStatus(FreightStatus newStatus) { status = newStatus; };
+	void setOrderType(OrderType newOrderType) { orderType = newOrderType; };
+	void setADR(float newADR) { ADR = newADR; };
+	bool dispatch();
+	bool deliver();
+	
 };
 
