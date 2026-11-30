@@ -1,18 +1,19 @@
 #include <models/FreightOrder.h>
 #include <stdexcept>
 
+// Public
 FreightOrder::FreightOrder(
-    int ID,
-    const std::string& pickupLocation,
-    const std::string& deliveryLocation,
+    const int ID,
+    Contact pickUpContact,
+    Contact deliveryContact,
     double weight,
     Dimensions dimensions,
     OrderType orderType,
     FreightStatus status,
     float ADR)
     : orderID(ID),
-    pickupLocation(pickupLocation),
-    destinationLocation(deliveryLocation),
+    pickUpContact(pickUpContact),
+    destinationContact(deliveryContact),
     weight(weight),
     dimensions(dimensions),
     orderType(orderType),
@@ -30,9 +31,9 @@ FreightOrder::FreightOrder(
         throw std::invalid_argument("Height must be positive!");
     if (ADR < 0)
         throw std::invalid_argument("ADR cannot be negative!");
-    if (pickupLocation.empty())
+    if (pickUpContact.getLocation().getAddress1().empty())
         throw std::invalid_argument("Pickup location cannot be empty!");
-    if (deliveryLocation.empty())
+    if (deliveryContact.getLocation().getAddress1().empty())
         throw std::invalid_argument("Destination location cannot be empty!");
 
 }

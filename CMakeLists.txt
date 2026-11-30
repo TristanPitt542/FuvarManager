@@ -8,6 +8,7 @@ add_executable(FuvarManager
     src/models/Driver.cpp
     src/models/Vehicle.cpp
     src/models/FreightOrder.cpp
+    src/FuvarManager.cpp
 )
 
 target_include_directories(FuvarManager PRIVATE
