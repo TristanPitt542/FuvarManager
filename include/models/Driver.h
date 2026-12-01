@@ -1,4 +1,8 @@
 #pragma once
+
+#include <helpers/Dimensions.h>
+#include <cstdint>
+#include <memory>
 #include <string>
 
 class Vehicle;
@@ -6,7 +10,7 @@ class Vehicle;
 // Driver Information
 class Driver {
 private:
-	Vehicle* assignedVehicle = nullptr;
+	std::unique_ptr<Vehicle> assignedVehicle = nullptr;
 	std::string driverName;
 	std::string driverPhoneNumber;
 	std::string driverEmail;
@@ -14,13 +18,14 @@ private:
 
 public:
 	Driver(int driverID, const std::string& driverName, const std::string& driverPhoneNumber, const std::string& driverEmail);
-	~Driver() = default;
+	~Driver();
 
 	// Getters
 	int getDriverID() const { return driverID; }
 	const std::string& getDriverName() const { return driverName; }
 	const std::string& getDriverPhoneNumber() const { return driverPhoneNumber; }
 	const std::string& getDriverEmail() const { return driverEmail; }
+	const Vehicle& getVehicle() const { return *assignedVehicle; };
 
 	// Setters
 	void setDriverName(const std::string& newDriverName) { driverName = newDriverName; }
@@ -28,5 +33,5 @@ public:
 	void setDriverEmail(const std::string& newDriverEmail) { driverEmail = newDriverEmail; }
 
 	// Testing
-	void printDriverInfo();
+	void printDriverInfo() const;
 };

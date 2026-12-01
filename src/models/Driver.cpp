@@ -1,7 +1,6 @@
 #include "models/Driver.h"
 #include "models/Vehicle.h"
 #include <iostream>
-#include<utility>
 
 Driver::Driver(
 	int driverID,
@@ -15,7 +14,9 @@ Driver::Driver(
 {
 }
 
-void Driver::printDriverInfo()
+Driver::~Driver() = default;
+
+void Driver::printDriverInfo() const
 {
 	std::cout << "|Driver: ";
 	std::cout << " Name: " << driverName << " | ";

@@ -1,5 +1,6 @@
 #include <models/Vehicle.h>
 #include <models/Driver.h>
+#include <utility>
 
 Vehicle::Vehicle(
 	int vehicleID,
@@ -11,29 +12,19 @@ Vehicle::Vehicle(
 	std::string vehicleTrailerLicencePlate,
 	double maxPayload,
 	int palletCapacity,
-	bool ADR,
-	bool tailLift,
-	bool sideDoors,
-	bool moffett,
-	bool palletJack,
-	bool loadingRamp,
-	bool GPS)
-	: 
-	vehicleID(vehicleID), 
+	VehicleCapabilities vehicleCapabilities)
+	:
+	assignedDriver(nullptr),
 	emissionStandard(emissionStandard),
 	coreVehicleClass(coreVehicleClass),
 	internalDimensions(internalDimensions),
-	vehicleMake(vehicleMake),
-	vehicleLicencePlate(vehicleLicencePlate),
-	vehicleTrailerLicencePlate(vehicleTrailerLicencePlate),
+	vehicleMake(std::move(vehicleMake)),
+	vehicleLicencePlate(std::move(vehicleLicencePlate)),
+	trailerLicencePlate(std::move(trailerLicencePlate)),
 	maxPayload(maxPayload),
 	palletCapacity(palletCapacity),
-	ADR(ADR),
-	tailLift(tailLift),
-	sideDoors(sideDoors),
-	moffett(moffett),
-	palletJack(palletJack),
-	loadingRamp(loadingRamp),
-	GPS(GPS)
+	vehicleCapabilities(vehicleCapabilities)
 {
 }
+
+Vehicle::~Vehicle() = default;

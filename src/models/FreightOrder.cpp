@@ -64,7 +64,7 @@ bool FreightOrder::deliver()
     return true;
 }
 
-void FreightOrder::printInfo()
+void FreightOrder::printOrderInfo() const
 {
     // Pick Up
     std::cout << "|Pick Up:";

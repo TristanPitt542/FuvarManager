@@ -80,6 +80,6 @@ public:
 	bool deliver();
 
 	// Testing
-	void printInfo();
+	void printOrderInfo() const;
 };
 
