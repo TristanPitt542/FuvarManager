@@ -6,25 +6,25 @@
 class Contact
 {
 private:
-	Location location;
-	std::string name;
-	std::string email;
-	std::string phoneNumber;
+	Location contactLocation;
+	std::string contactName;
+	std::string contactPhoneNumber;
+	std::string contactEmail;
 
 public:
 	// Constructor & Destructor
-	Contact(Location location,const std::string& name, const std::string& email, const std::string& phoneNumber) : location(location), name(name), email(email), phoneNumber(phoneNumber) {};
+	Contact(Location contactLocation,const std::string& contactName, const std::string& contactEmail, const std::string& contactPhoneNumber) : contactLocation(contactLocation), contactName(contactName), contactEmail(contactEmail), contactPhoneNumber(contactPhoneNumber) {};
 	~Contact() {};
 
 	// Getters
-	const std::string& getName() const { return name; };
-	const std::string& getEmail() const { return email; };
-	const std::string& getPhoneNumber() const { return phoneNumber; };
-	Location getLocation() const { return location; };
+	Location getLocation() const { return contactLocation; };
+	const std::string& getName() const { return contactName; };
+	const std::string& getPhoneNumber() const { return contactPhoneNumber; };
+	const std::string& getEmail() const { return contactEmail; };
 
 	// Setters
-	void setName(std::string newName) { name = newName; };
-	void setEmail(std::string newEmail) { email = newEmail; };
-	void setPhoneNumber(const std::string& newPhoneNumber) { phoneNumber = newPhoneNumber; };
-	void setLocation(Location newLocation) { location = newLocation; };
+	void setcontactName(const std::string& newName) { contactName = newName; };
+	void setContactEmail(const std::string& newEmail) { contactEmail = newEmail; };
+	void setContactPhoneNumber(const std::string& newPhoneNumber) { contactPhoneNumber = newPhoneNumber; };
+	void setContactLocation(Location newLocation) { contactLocation = newLocation; };
 };

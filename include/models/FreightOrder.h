@@ -1,6 +1,10 @@
 #pragma once
 #include <string>
 #include <models/Contact.h>
+#include <stdexcept>
+#include <iomanip> // for precision
+#include <iostream> // for print info
+#include <helpers/Dimensions.h> // for Dimensions
 
 // Status of freight
 enum class FreightStatus {
@@ -11,24 +15,16 @@ enum class FreightStatus {
 
 // Order types
 enum class OrderType {
-	priority,
-	home,
-	optimised,
-};
-
-// Dimentions (width, length, height)
-struct Dimensions
-{
-	double length;
-	double width;
-	double height;
+	home = 0, 
+	priority = 1,
+	optimised = 2
 };
 
 // Order details
 class FreightOrder {
 private:
-	double weight;
-	Dimensions dimensions;
+	double orderWeight;
+	Dimensions orderDimensions;
 
 	Contact pickUpContact;
 	Contact destinationContact;
@@ -44,10 +40,10 @@ public:
 	FreightOrder(const int ID,
 		Contact pickupLocation,
 		Contact deliveryLocation,
-		double weight,
-		Dimensions dimensions,
+		double orderWeight,
+		Dimensions orderDimensions,
 		OrderType orderType,
-		FreightStatus status,
+		FreightStatus orderStatus,
 		float ADR
 	);
 
@@ -62,9 +58,9 @@ public:
 	Location getDestinationLocation() const { return destinationContact.getLocation(); };
 	Contact getDestinationContact() const { return destinationContact; };
 	
-	double getWeight() const { return weight; };
+	double getWeight() const { return orderWeight; };
 	
-	double getVolume() const { return (dimensions.length * dimensions.width * dimensions.height) / 1000.0; };
+	double getVolume() const { return (orderDimensions.length * orderDimensions.width * orderDimensions.height) / 1000.0; };
 	
 	OrderType getOrderType() const { return orderType; };
 	
@@ -73,16 +69,17 @@ public:
 	float getADR() const { return ADR; };
 
 	// Setters
-	void setPickupLocation(Location newPickupLocation) { pickUpContact.setLocation(newPickupLocation); };
-	void setDestinationLocation(Location newDestinationLocation) { destinationContact.setLocation(newDestinationLocation); };
-	void setWeight(double newWeight) { weight = newWeight; };
-	void setDimensions(Dimensions newDimensions) { dimensions = newDimensions; };
+	void setPickupLocation(Location newPickupLocation) { pickUpContact.setContactLocation(newPickupLocation); };
+	void setDestinationLocation(Location newDestinationLocation) { destinationContact.setContactLocation(newDestinationLocation); };
+	void setWeight(double newWeight) { orderWeight = newWeight; };
+	void setDimensions(Dimensions newDimensions) { orderDimensions = newDimensions; };
 	void setStatus(FreightStatus newStatus) { status = newStatus; };
 	void setOrderType(OrderType newOrderType) { orderType = newOrderType; };
 	void setADR(float newADR) { ADR = newADR; };
 	bool dispatch();
 	bool deliver();
 
-	
+	// Testing
+	void printInfo();
 };
 
