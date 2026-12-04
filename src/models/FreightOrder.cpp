@@ -64,28 +64,64 @@ bool FreightOrder::deliver()
     return true;
 }
 
+// Helper
+namespace
+{
+    const char* toString(FreightStatus status)
+    {
+        switch (status)
+        {
+        case FreightStatus::available:  return "Available";
+        case FreightStatus::dispatched: return "Dispatched";
+        case FreightStatus::delivered:  return "Delivered";
+        default: return "Unknown";
+        }
+    }
+
+    const char* toString(OrderType type)
+    {
+        switch (type)
+        {
+        case OrderType::home:      return "Home";
+        case OrderType::priority:  return "Priority";
+        case OrderType::optimised: return "Optimised";
+        default: return "Unknown";
+        }
+    }
+}
 void FreightOrder::printOrderInfo() const
 {
-    // Pick Up
-    std::cout << "|Pick Up:";
-    std::cout << " Name: " << pickUpContact.getName() << " | ";
-    std::cout << " Phone: " << pickUpContact.getPhoneNumber() << " | ";
-    std::cout << " Address: " << pickUpContact.getLocation().getFullAddress() << " | ";
-    std::cout << " Email: " << pickUpContact.getEmail() << std::endl;
-    // Destination
-    std::cout << "|Destination:";
-    std::cout << " Name: " << destinationContact.getName() << " | ";
-    std::cout << " Phone: " << destinationContact.getPhoneNumber() << " | ";
-    std::cout << " Address: " << destinationContact.getLocation().getFullAddress() << " | ";
-    std::cout << " Email: " << destinationContact.getEmail() << std::endl;
-    // Parcel
-    std::cout << "|Parcel:";
-    std::cout << " orderID: " << orderID << " | ";
-    std::cout << " Status: " << (int)status << " | ";
-    std::cout << " Type: " << (int)orderType << " | ";
-    std::cout << " Weight: " << orderWeight << " | ";
-    std::cout << " Volume: " << std::fixed << std::setprecision(2) << getVolume() << " | ";
-    if (ADR > 0) std::cout << "ADR: " << ADR << std::endl;
-    else std::cout << std::endl;
-    std::cout << "|=============================================================================================================|" << std::endl;
+    std::cout << "\n========================================\n";
+    std::cout << "              FREIGHT ORDER\n";
+    std::cout << "========================================\n";
+
+    // Identification
+    std::cout << "Order ID:            " << orderID << '\n';
+
+    // Locations
+    std::cout << "\n--- Locations ---\n";
+    std::cout << "Pickup:              "
+        << getPickupLocation().getAddress1() << '\n';
+
+    std::cout << "Destination:         "
+        << getDestinationLocation().getAddress1() << '\n';
+
+    // Specifications
+    std::cout << "\n--- Specifications ---\n";
+    std::cout << "Weight:              " << getWeight() << " kg\n";
+
+    std::cout << "Dimensions:          "
+        << orderDimensions.length << " x "
+        << orderDimensions.width << " x "
+        << orderDimensions.height << " cm\n";
+
+    std::cout << "Volume:              " << getVolume() << '\n';
+
+    // Classification
+    std::cout << "\n--- Classification ---\n";
+    std::cout << "Order Type:          " << toString(orderType) << '\n';
+    std::cout << "Status:              " << toString(status) << '\n';
+    std::cout << "ADR:                 " << ADR << '\n';
+
+    std::cout << "========================================\n";
 }

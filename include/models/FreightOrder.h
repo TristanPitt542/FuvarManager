@@ -15,9 +15,9 @@ enum class FreightStatus {
 
 // Order types
 enum class OrderType {
-	home = 0, 
-	priority = 1,
-	optimised = 2
+	home,
+	priority,
+	optimised
 };
 
 // Order details

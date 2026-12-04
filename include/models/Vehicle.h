@@ -56,7 +56,7 @@ constexpr VehicleCapabilities operator~(VehicleCapabilities a) noexcept {
 class Vehicle
 {
 private:
-	std::unique_ptr<Driver> assignedDriver = nullptr;
+	Driver* assignedDriver = nullptr;
 	EmissionStandard emissionStandard;
 	CoreVehicleClass coreVehicleClass;
 	Dimensions internalDimensions;
@@ -95,7 +95,7 @@ public:
 	const std::string& getTrailerLicencePlate() const { return trailerLicencePlate; };
 	const double getMaxPayLoad() const { return maxPayload; };
 	const int getPalletCapacity() const { return palletCapacity; };
-	const Driver& getAssignedDriver() const { return *assignedDriver; };
+	const Driver* getAssignedDriver() const { return assignedDriver; };
 
 	// Capabilities
 	bool hasCapability(VehicleCapabilities flag) const { return (vehicleCapabilities & flag) == flag; };
@@ -105,4 +105,12 @@ public:
 	void setCapability(VehicleCapabilities flag, bool enabled) {
 		vehicleCapabilities = enabled ? (vehicleCapabilities | flag) : (vehicleCapabilities & ~flag);
 	}
+
+	bool assignDriver(Driver& driver);
+
+	void unassignDriver();
+
+	void printVehicleInfo() const;
 };
+
+

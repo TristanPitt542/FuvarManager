@@ -16,12 +16,34 @@ Driver::Driver(
 
 Driver::~Driver() = default;
 
+bool Driver::assignVehicle(Vehicle& vehicle)
+{
+    if (assignedVehicle == &vehicle)
+        return false;
+
+    assignedVehicle = &vehicle;
+    return true;
+}
+
+void Driver::unassingVehicle()
+{
+    assignedVehicle = nullptr;
+}
+
 void Driver::printDriverInfo() const
 {
-	std::cout << "|Driver: ";
-	std::cout << " Name: " << driverName << " | ";
-	std::cout << " Phone Number: " << driverName << " | ";
-	std::cout << " Email: " << driverName << " | ";
-	std::cout << std::endl;
-	std::cout << "|=============================================================================================================|" << std::endl;
+    std::cout << "\n========================================\n";
+    std::cout << "              DRIVER INFO\n";
+    std::cout << "========================================\n";
+
+    // Identification
+    std::cout << "Driver ID:           " << driverID << '\n';
+    std::cout << "Name:                " << driverName << '\n';
+
+    // Contact
+    std::cout << "\n--- Contact Information ---\n";
+    std::cout << "Phone Number:        " << driverPhoneNumber << '\n';
+    std::cout << "Email:               " << driverEmail << '\n';
+
+    std::cout << "========================================\n";
 }
